@@ -142,6 +142,8 @@
     <ClCompile Include="CIE205 Project.cpp" />
     <ClCompile Include="Products\Product.cpp" />
     <ClCompile Include="Products\ProductCatalog.cpp" />
+    <ClInclude Include="..\..\..\Users\Marium Shaban\Downloads\Products\ProductReport.h" />
+    <ClInclude Include="..\..\..\Users\Marium Shaban\Downloads\Products\ProductSorter.h" />
     <ClInclude Include="DataStructures\LinkedList.h" />
     <ClInclude Include="Products\Product.h" />
     <ClInclude Include="Products\ProductCatalog.h" />

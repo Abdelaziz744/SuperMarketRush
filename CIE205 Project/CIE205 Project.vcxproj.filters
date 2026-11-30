@@ -42,4 +42,12 @@
       <Filter>DataStructures</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\Users\Marium Shaban\Downloads\Products\ProductReport.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Users\Marium Shaban\Downloads\Products\ProductSorter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
 </Project>
