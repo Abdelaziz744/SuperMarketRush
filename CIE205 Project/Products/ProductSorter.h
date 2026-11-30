@@ -1,22 +1,10 @@
 #pragma once
 #include "Product.h"
-
-// ---------------------------------------------------------------------------
-// ProductSorter.h
-// Merge sort over an array of POINTERS. Only pointers are moved, so products
-// are never copied and the catalogue itself is never reordered
-// (SHARE, MOVE, DON'T COPY).
-//
-// Complexity: O(n log n) time in best/average/worst case, O(n) extra memory
-// for the temporary array. The sort is stable.
-// ---------------------------------------------------------------------------
-
 template <typename T, typename Compare>
 class MergeSorter
 {
 public:
-    // Sorts arr[0..n-1] in place.
-    // less(a, b) must return true if a has to come BEFORE b.
+
     static void sort(T* arr, int n, Compare less)
     {
         if (arr == nullptr || n < 2)
@@ -52,8 +40,7 @@ private:
 
         while (i <= mid && j <= right)
         {
-            // Take from the right half only if it is strictly smaller.
-            // This keeps equal elements in their original order (stable).
+          
             if (less(arr[j], arr[i]))
             {
                 temp[k++] = arr[j++];
@@ -80,22 +67,11 @@ private:
         }
     }
 };
-
-// Helper so the caller does not have to write the template arguments.
 template <typename T, typename Compare>
 void mergeSort(T* arr, int n, Compare less)
 {
     MergeSorter<T, Compare>::sort(arr, n, less);
 }
-
-// ---------------------------------------------------------------------------
-// Comparator used by the Sort (O) event.
-// key       : 'P' = unit price, 'S' = stock
-// ascending : true = ascending, false = descending
-// Ties are ALWAYS broken by the smaller Product ID.
-//
-// Uses Product::getUnitPrice(), getStock() and getId() (all const).
-// ---------------------------------------------------------------------------
 class ProductComparator
 {
 private:
