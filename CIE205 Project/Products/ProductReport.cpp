@@ -4,7 +4,6 @@
 Product** ProductReport::buildSortedArray(const ProductCatalog& catalog,
     char key, bool ascending, int& count)
 {
-    // Pass 1: count the products.
     count = 0;
     const LinkedList<Product*>::Node* current = catalog.getHead();
 
@@ -18,8 +17,6 @@ Product** ProductReport::buildSortedArray(const ProductCatalog& catalog,
     {
         return nullptr;
     }
-
-    // Pass 2: copy the POINTERS only (no Product is duplicated).
     Product** sortedProducts = new Product*[count];
     current = catalog.getHead();
     int index = 0;
@@ -30,8 +27,6 @@ Product** ProductReport::buildSortedArray(const ProductCatalog& catalog,
         index++;
         current = current->next;
     }
-
-    // O(n log n) merge sort; the catalogue order stays unchanged.
     mergeSort(sortedProducts, count, ProductComparator(key, ascending));
 
     return sortedProducts;
