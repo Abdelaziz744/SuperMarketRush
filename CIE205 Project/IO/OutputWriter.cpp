@@ -5,8 +5,6 @@
 
 using std::string;
 using std::to_string;
-
-// Order of the customer lines: FT, then number of items, then ID (all ascending).
 class RecordComparator
 {
 public:
@@ -32,7 +30,6 @@ OutputWriter::OutputWriter()
 
 OutputWriter::~OutputWriter()
 {
-    // LinkedList frees its nodes, but not the records the nodes point to.
     LinkedList<CustomerRecord*>::Node* current = records.head;
 
     while (current != nullptr)
@@ -107,8 +104,6 @@ bool OutputWriter::writeToFile(const string& filename, const SimulationStats& st
     {
         return false;
     }
-
-    // Copy the record POINTERS into an array and sort that (O(n log n)).
     int served = records.size();
     CustomerRecord** sorted = nullptr;
 
@@ -125,8 +120,6 @@ bool OutputWriter::writeToFile(const string& filename, const SimulationStats& st
 
         mergeSort(sorted, served, RecordComparator());
     }
-
-    // ---- Part 1: customer lines (also accumulate the derived statistics) ----
     long sumWait = 0;
     long sumService = 0;
     long revenue = 0;
@@ -151,27 +144,21 @@ bool OutputWriter::writeToFile(const string& filename, const SimulationStats& st
         }
         else
         {
-            revenue += r->total;    // undone transactions are excluded
+            revenue += r->total;
         }
     }
 
-    delete[] sorted;    // the array only; the records are freed by the destructor
-
-    // ---- Part 2: operations log ----
+    delete[] sorted;  
     out << "--- Operations Log ---\n";
 
     for (LinkedList<string>::Node* n = operationsLog.head; n != nullptr; n = n->next)
     {
         out << n->data << "\n";
     }
-
-    // ---- Part 3: sort reports ----
     for (LinkedList<string>::Node* n = sortReportLines.head; n != nullptr; n = n->next)
     {
         out << n->data << "\n";
     }
-
-    // ---- Part 4: statistics ----
     double avgWait = (served > 0) ? (double)sumWait / served : 0.0;
     double avgService = (served > 0) ? (double)sumService / served : 0.0;
     double autoPercent = (stats.regularCustomers > 0)
