@@ -2,9 +2,6 @@
 #include <iostream>
 using namespace std;
 
-#ifndef CIE205_LINKED_LIST_H
-#define CIE205_LINKED_LIST_H
-
 template <typename T>
 class LinkedList
 {
@@ -15,81 +12,119 @@ public:
         T data;
         Node* next;
 
-        explicit Node(const T& value) : data(value), next(0) {}
+        Node(T value)
+        {
+            data = value;
+            next = nullptr;
+        }
     };
 
     Node* head;
 
-    LinkedList() : head(0), tail_(0), size_(0) {}
-    ~LinkedList() { clear(); }
+    LinkedList()
+    {
+        head = nullptr;
+    }
 
     LinkedList(const LinkedList&) = delete;
     LinkedList& operator=(const LinkedList&) = delete;
 
-    bool isEmpty() const { return head == 0; }
-    int size() const { return size_; }
-
-    void addFirst(const T& value)
+    ~LinkedList()
     {
-        Node* node = new Node(value);
-        node->next = head;
-        head = node;
-        if (tail_ == 0)
-            tail_ = node;
-        ++size_;
+        clear();
     }
 
-    void addLast(const T& value)
+    bool isEmpty()
     {
-        Node* node = new Node(value);
-        if (tail_ != 0)
-            tail_->next = node;
-        else
-            head = node;
-        tail_ = node;
-        ++size_;
+        return head == nullptr;
+    }
+
+    int size()
+    {
+        int count = 0;
+        Node* current = head;
+
+        while (current != nullptr)
+        {
+            count++;
+            current = current->next;
+        }
+
+        return count;
+    }
+
+    void addFirst(T value)
+    {
+        Node* newNode = new Node(value);
+        newNode->next = head;
+        head = newNode;
+    }
+
+    void addLast(T value)
+    {
+        Node* newNode = new Node(value);
+
+        if (head == nullptr)
+        {
+            head = newNode;
+            return;
+        }
+
+        Node* current = head;
+
+        while (current->next != nullptr)
+        {
+            current = current->next;
+        }
+
+        current->next = newNode;
     }
 
     bool removeAt(int index)
     {
-        if (index < 0 || index >= size_)
-            return false;
-
-        Node* previous = 0;
-        Node* current = head;
-        for (int i = 0; i < index; ++i)
+        if (index < 0 || head == nullptr)
         {
-            previous = current;
+            return false;
+        }
+
+        if (index == 0)
+        {
+            Node* nodeToDelete = head;
+            head = head->next;
+            delete nodeToDelete;
+            return true;
+        }
+
+        Node* current = head;
+
+        for (int i = 0; i < index - 1; i++)
+        {
+            if (current->next == nullptr)
+            {
+                return false;
+            }
+
             current = current->next;
         }
 
-        if (previous != 0)
-            previous->next = current->next;
-        else
-            head = current->next;
-        if (tail_ == current)
-            tail_ = previous;
-        delete current;
-        --size_;
+        if (current->next == nullptr)
+        {
+            return false;
+        }
+
+        Node* nodeToDelete = current->next;
+        current->next = nodeToDelete->next;
+        delete nodeToDelete;
         return true;
     }
 
     void clear()
     {
-        Node* current = head;
-        while (current != 0)
+        while (head != nullptr)
         {
-            Node* next = current->next;
-            delete current;
-            current = next;
+            Node* nodeToDelete = head;
+            head = head->next;
+            delete nodeToDelete;
         }
-        head = tail_ = 0;
-        size_ = 0;
     }
-
-private:
-    Node* tail_;
-    int size_;
 };
-
-#endif
