@@ -103,5 +103,19 @@
     <ClInclude Include="Products\Product.h">
       <Filter>Products</Filter>
     </ClInclude>
+    <ClCompile Include="Transactions\Transaction.cpp">
+      <Filter>Transactions</Filter>
+    </ClCompile>
+    <ClInclude Include="Transactions\Transaction.h">
+      <Filter>Transactions</Filter>
+    </ClInclude>
+    <ClInclude Include="DataStructures\Stack.h">
+      <Filter>DataStructures</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Transactions">
+      <UniqueIdentifier>{a0d9b737-7ae8-45cf-a8dc-8860d681cc92}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
 </Project>
