@@ -26,7 +26,6 @@ public:
         head = nullptr;
     }
 
-    // Prevent unsafe copying of the list.
     LinkedList(const LinkedList&) = delete;
     LinkedList& operator=(const LinkedList&) = delete;
 
