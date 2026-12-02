@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -26,54 +26,82 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <Filter Include="Customers">
+      <UniqueIdentifier>{616cfeb0-4c22-451e-b730-d6bad869940a}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="DataStructures">
+      <UniqueIdentifier>{91325f1a-804c-4412-a72d-31ceedfa906f}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="IO">
+      <UniqueIdentifier>{1b615fef-9067-4665-a4ec-097b926e6abd}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Products">
+      <UniqueIdentifier>{5a800add-74e4-4401-a269-d1b747762d18}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Customers\EscalationManager.h">
+      <Filter>Customers</Filter>
+    </ClInclude>
+    <ClCompile Include="StandardCounter.cpp">
+      <Filter>Counters</Filter>
+    </ClCompile>
+    <ClInclude Include="Products\ProductSorter.h">
+      <Filter>Products</Filter>
+    </ClInclude>
     <ClCompile Include="CIE205 Project.cpp">
       <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Products\Product.cpp">
-      <Filter>Products</Filter>
     </ClCompile>
     <ClCompile Include="Products\ProductCatalog.cpp">
       <Filter>Products</Filter>
     </ClCompile>
-    <ClInclude Include="Products\Product.h">
+    <ClCompile Include="ExpressCounter.cpp">
+      <Filter>Counters</Filter>
+    </ClCompile>
+    <ClInclude Include="DataStructures\LinkedList.h">
+      <Filter>DataStructures</Filter>
+    </ClInclude>
+    <ClCompile Include="Products\ProductReport.cpp">
       <Filter>Products</Filter>
+    </ClCompile>
+    <ClInclude Include="IO\OutputWriter.h">
+      <Filter>IO</Filter>
     </ClInclude>
     <ClInclude Include="Products\ProductCatalog.h">
       <Filter>Products</Filter>
     </ClInclude>
-    <ClInclude Include="DataStructures\LinkedList.h">
-      <Filter>DataStructures</Filter>
-    </ClInclude>
-    <ClCompile Include="Counter.cpp">
-      <Filter>Counters</Filter>
-    </ClCompile>
-    <ClCompile Include="StandardCounter.cpp">
-      <Filter>Counters</Filter>
-    </ClCompile>
-    <ClCompile Include="ExpressCounter.cpp">
-      <Filter>Counters</Filter>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Counter.h">
-      <Filter>Counters</Filter>
-    </ClInclude>
     <ClInclude Include="StandardCounter.h">
-      <Filter>Counters</Filter>
-    </ClInclude>
-    <ClInclude Include="ExpressCounter.h">
       <Filter>Counters</Filter>
     </ClInclude>
     <ClInclude Include="LinkedQueue.h">
       <Filter>DataStructures</Filter>
     </ClInclude>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="..\..\..\Users\Marium Shaban\Downloads\Products\ProductReport.h">
-      <Filter>Header Files</Filter>
+    <ClCompile Include="IO\OutputWriter.cpp">
+      <Filter>IO</Filter>
+    </ClCompile>
+    <ClInclude Include="Counter.h">
+      <Filter>Counters</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\Users\Marium Shaban\Downloads\Products\ProductSorter.h">
-      <Filter>Header Files</Filter>
+    <ClCompile Include="Counter.cpp">
+      <Filter>Counters</Filter>
+    </ClCompile>
+    <ClInclude Include="Products\ProductReport.h">
+      <Filter>Products</Filter>
+    </ClInclude>
+    <ClCompile Include="Products\Product.cpp">
+      <Filter>Products</Filter>
+    </ClCompile>
+    <ClInclude Include="ExpressCounter.h">
+      <Filter>Counters</Filter>
+    </ClInclude>
+    <ClInclude Include="Products\Product.h">
+      <Filter>Products</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

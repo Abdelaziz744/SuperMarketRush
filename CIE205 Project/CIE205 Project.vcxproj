@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -142,15 +142,22 @@
     <ClCompile Include="CIE205 Project.cpp" />
     <ClCompile Include="Counter.cpp" />
     <ClCompile Include="ExpressCounter.cpp" />
+    <ClCompile Include="StandardCounter.cpp" />
+    <ClCompile Include="IO\OutputWriter.cpp" />
     <ClCompile Include="Products\Product.cpp" />
     <ClCompile Include="Products\ProductCatalog.cpp" />
-
-    <ClInclude Include="DataStructures\LinkedList.h" />
+    <ClCompile Include="Products\ProductReport.cpp" />
+    <ClInclude Include="Counter.h" />
     <ClInclude Include="ExpressCounter.h" />
-    <ClInclude Include="Products\Product.h" />
-    <ClInclude Include="Products\ProductCatalog.h" />
     <ClInclude Include="LinkedQueue.h" />
     <ClInclude Include="StandardCounter.h" />
+    <ClInclude Include="DataStructures\LinkedList.h" />
+    <ClInclude Include="Customers\EscalationManager.h" />
+    <ClInclude Include="IO\OutputWriter.h" />
+    <ClInclude Include="Products\Product.h" />
+    <ClInclude Include="Products\ProductCatalog.h" />
+    <ClInclude Include="Products\ProductReport.h" />
+    <ClInclude Include="Products\ProductSorter.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
