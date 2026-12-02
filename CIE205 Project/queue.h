@@ -2,8 +2,6 @@
 #ifndef CIE205_QUEUE_H
 #define CIE205_QUEUE_H
 
-// Linked FIFO queue for later regular-customer queues.
-// It owns queue nodes only; pointer values remain owned by their model.
 template <typename T>
 class Queue
 {
