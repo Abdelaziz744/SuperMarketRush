@@ -144,8 +144,7 @@
     <ClCompile Include="ExpressCounter.cpp" />
     <ClCompile Include="Products\Product.cpp" />
     <ClCompile Include="Products\ProductCatalog.cpp" />
-    <ClCompile Include="StandardCounter.cpp" />
-    <ClInclude Include="Counter.h" />
+
     <ClInclude Include="DataStructures\LinkedList.h" />
     <ClInclude Include="ExpressCounter.h" />
     <ClInclude Include="Products\Product.h" />
