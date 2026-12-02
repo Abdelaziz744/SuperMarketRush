@@ -1,13 +1,8 @@
 #pragma once
-#ifndef CIE205_CUSTOMER_H
-#define CIE205_CUSTOMER_H
-
 #include "DataStructures/LinkedList.h"
 #include "CartLine.h"
-
 enum class CustomerType { Regular, Express };
 enum class CustomerState { Waiting, InService, Done, Left, Unserved, Undone };
-
 class Customer
 {
 public:
@@ -25,5 +20,3 @@ public:
     Customer(int customerId, CustomerType customerType, int checkInTimestamp);
     bool addCartLine(int productId, int quantity);
 };
-
-#endif

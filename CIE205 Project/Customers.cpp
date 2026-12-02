@@ -6,10 +6,8 @@ Customer::Customer(int customerId, CustomerType customerType, int checkInTimesta
     wasAutomaticallyEscalated(false), wasManuallyEscalated(false), escalationTime(-1)
 {
 }
-
 bool Customer::addCartLine(int productId, int quantity)
-{
-    if (quantity <= 0)
+{   if (quantity <= 0)
         return false;
     cart.append(CartLine(productId, quantity));
     numberOfItems += quantity;

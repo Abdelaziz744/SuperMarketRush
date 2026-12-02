@@ -1,16 +1,10 @@
-#ifndef CIE205_SIMULATION_H
-#define CIE205_SIMULATION_H
 
 #include <string>
-
 #include "DataStructures/LinkedList.h"
 #include "Customers.h"
 #include "Event.h"
 #include "Products/ProductCatalog.h"
-
 enum class CounterType { Express, Standard };
-
-// Startup configuration only; checkout behavior is added in the next checkpoint.
 struct CounterData
 {
     int number;
@@ -25,8 +19,6 @@ struct CounterData
         breakAfter(customersPerBreak), breakDuration(breakLength) {
     }
 };
-
-// Checkpoint 1 state container only: no time-step or customer-serving logic.
 class Simulation
 {
 public:
@@ -61,5 +53,3 @@ public:
     int customerCount() const { return customers.size(); }
     int eventCount() const { return events.size(); }
 };
-
-#endif
