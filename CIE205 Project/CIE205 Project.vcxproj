@@ -140,13 +140,17 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="CIE205 Project.cpp" />
+    <ClCompile Include="Counter.cpp" />
+    <ClCompile Include="ExpressCounter.cpp" />
     <ClCompile Include="Products\Product.cpp" />
     <ClCompile Include="Products\ProductCatalog.cpp" />
-    <ClInclude Include="..\..\..\Users\Marium Shaban\Downloads\Products\ProductReport.h" />
-    <ClInclude Include="..\..\..\Users\Marium Shaban\Downloads\Products\ProductSorter.h" />
+
     <ClInclude Include="DataStructures\LinkedList.h" />
+    <ClInclude Include="ExpressCounter.h" />
     <ClInclude Include="Products\Product.h" />
     <ClInclude Include="Products\ProductCatalog.h" />
+    <ClInclude Include="LinkedQueue.h" />
+    <ClInclude Include="StandardCounter.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

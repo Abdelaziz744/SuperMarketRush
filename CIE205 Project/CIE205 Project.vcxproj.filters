@@ -13,6 +13,9 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Counters">
+      <UniqueIdentifier>{baa2808d-424e-4d1e-91a7-33419ff65582}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Products">
@@ -39,6 +42,29 @@
       <Filter>Products</Filter>
     </ClInclude>
     <ClInclude Include="DataStructures\LinkedList.h">
+      <Filter>DataStructures</Filter>
+    </ClInclude>
+    <ClCompile Include="Counter.cpp">
+      <Filter>Counters</Filter>
+    </ClCompile>
+    <ClCompile Include="StandardCounter.cpp">
+      <Filter>Counters</Filter>
+    </ClCompile>
+    <ClCompile Include="ExpressCounter.cpp">
+      <Filter>Counters</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Counter.h">
+      <Filter>Counters</Filter>
+    </ClInclude>
+    <ClInclude Include="StandardCounter.h">
+      <Filter>Counters</Filter>
+    </ClInclude>
+    <ClInclude Include="ExpressCounter.h">
+      <Filter>Counters</Filter>
+    </ClInclude>
+    <ClInclude Include="LinkedQueue.h">
       <Filter>DataStructures</Filter>
     </ClInclude>
   </ItemGroup>
