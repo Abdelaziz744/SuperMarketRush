@@ -13,6 +13,18 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Simulation">
+      <UniqueIdentifier>{56b493cb-ce64-48fc-9e85-0db8dea551f0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Customers">
+      <UniqueIdentifier>{30633223-888c-49d3-9cd0-598cc65e804e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Events">
+      <UniqueIdentifier>{cacd8d97-d91b-41ea-80b2-73357b1970c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="FileLoader">
+      <UniqueIdentifier>{d2d513cb-8a51-43d6-ace7-dae8360c30a9}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Products">
@@ -39,6 +51,41 @@
       <Filter>Products</Filter>
     </ClInclude>
     <ClInclude Include="DataStructures\LinkedList.h">
+      <Filter>DataStructures</Filter>
+    </ClInclude>
+    <ClCompile Include="Simulation.cpp">
+      <Filter>Simulation</Filter>
+    </ClCompile>
+    <ClCompile Include="Customers.cpp">
+      <Filter>Customers</Filter>
+    </ClCompile>
+    <ClCompile Include="CartLine.cpp">
+      <Filter>Customers</Filter>
+    </ClCompile>
+    <ClCompile Include="Event.cpp">
+      <Filter>Events</Filter>
+    </ClCompile>
+    <ClCompile Include="FileLoader.cpp">
+      <Filter>FileLoader</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Simulation.h">
+      <Filter>Simulation</Filter>
+    </ClInclude>
+    <ClInclude Include="Customers.h">
+      <Filter>Customers</Filter>
+    </ClInclude>
+    <ClInclude Include="CartLine.h">
+      <Filter>Customers</Filter>
+    </ClInclude>
+    <ClInclude Include="Event.h">
+      <Filter>Events</Filter>
+    </ClInclude>
+    <ClInclude Include="FileLoader.h">
+      <Filter>FileLoader</Filter>
+    </ClInclude>
+    <ClInclude Include="queue.h">
       <Filter>DataStructures</Filter>
     </ClInclude>
   </ItemGroup>

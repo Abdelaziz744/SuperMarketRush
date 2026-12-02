@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="CIE205 Project/CIE205 Project.vcxproj" />
+  <Project Path="CIE205 Project/CIE205 Project.vcxproj" Id="95a03f44-03e8-4ade-b823-34f37cb2c07f" />
 </Solution>

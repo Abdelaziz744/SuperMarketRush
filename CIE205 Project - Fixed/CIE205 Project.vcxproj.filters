@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="DataStructures"><UniqueIdentifier>{1A8B7777-A4AB-4A30-A6F7-1BC6D59D0909}</UniqueIdentifier></Filter>
+    <Filter Include="Header Files"><UniqueIdentifier>{A6D39391-7C46-41A4-90AF-8CCB6AEE0202}</UniqueIdentifier></Filter>
+    <Filter Include="Customers"><UniqueIdentifier>{B13C8909-1D1B-475E-B8C6-B3D460441111}</UniqueIdentifier></Filter>
+    <Filter Include="Events"><UniqueIdentifier>{D8F291AE-C0B2-4FD5-BEF7-D21343A61212}</UniqueIdentifier></Filter>
+    <Filter Include="FileLoader"><UniqueIdentifier>{D299EC9A-9352-4DB1-93F9-25BD4F9A1313}</UniqueIdentifier></Filter>
+    <Filter Include="Simulation"><UniqueIdentifier>{B8EE2419-4365-4521-9C13-3F18D7EB1515}</UniqueIdentifier></Filter>
+    <Filter Include="Products"><UniqueIdentifier>{64A7C88C-B390-4E79-9CD5-BC31B9D40707}</UniqueIdentifier></Filter>
+    <Filter Include="Resource Files"><UniqueIdentifier>{6CFF33F7-B65D-4B8A-9CF3-BF201A961616}</UniqueIdentifier></Filter>
+    <Filter Include="Source Files"><UniqueIdentifier>{9F2D540E-4091-4851-8CC3-31D70C0F0201}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="CIE205 Project.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="CartLine.cpp"><Filter>Customers</Filter></ClCompile>
+    <ClCompile Include="Customers.cpp"><Filter>Customers</Filter></ClCompile>
+    <ClCompile Include="Event.cpp"><Filter>Events</Filter></ClCompile>
+    <ClCompile Include="FileLoader.cpp"><Filter>FileLoader</Filter></ClCompile>
+    <ClCompile Include="Products\Product.cpp"><Filter>Products</Filter></ClCompile>
+    <ClCompile Include="Products\ProductCatalog.cpp"><Filter>Products</Filter></ClCompile>
+    <ClCompile Include="Simulation.cpp"><Filter>Simulation</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="DataStructures\LinkedList.h"><Filter>DataStructures</Filter></ClInclude>
+    <ClInclude Include="DataStructures\queue.h"><Filter>DataStructures</Filter></ClInclude>
+    <ClInclude Include="CartLine.h"><Filter>Customers</Filter></ClInclude>
+    <ClInclude Include="Customers.h"><Filter>Customers</Filter></ClInclude>
+    <ClInclude Include="Event.h"><Filter>Events</Filter></ClInclude>
+    <ClInclude Include="FileLoader.h"><Filter>FileLoader</Filter></ClInclude>
+    <ClInclude Include="Products\Product.h"><Filter>Products</Filter></ClInclude>
+    <ClInclude Include="Products\ProductCatalog.h"><Filter>Products</Filter></ClInclude>
+    <ClInclude Include="Simulation.h"><Filter>Simulation</Filter></ClInclude>
+  </ItemGroup>
+</Project>
