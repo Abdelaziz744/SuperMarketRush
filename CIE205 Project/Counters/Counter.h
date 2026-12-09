@@ -1,5 +1,5 @@
 #pragma once
-#include "LinkedQueue.h"
+#include "../DataStructures/LinkedQueue.h"
 // include file that include customer class
 
 class Customer; // temporary till actual customer class is implemented

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -139,23 +139,38 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="CartLine.cpp" />
+    <ClCompile Include="Cartline\CartLine.cpp" />
     <ClCompile Include="CIE205 Project.cpp" />
-    <ClCompile Include="Customers.cpp" />
-    <ClCompile Include="Event.cpp" />
-    <ClCompile Include="FileLoader.cpp" />
+    <ClCompile Include="Counters\Counter.cpp" />
+    <ClCompile Include="Counters\ExpressCounter.cpp" />
+    <ClCompile Include="Counters\StandardCounter.cpp" />
+    <ClCompile Include="Customers\Customers.cpp" />
+    <ClCompile Include="Events\Event.cpp" />
+    <ClCompile Include="IO\FileLoader.cpp" />
+    <ClCompile Include="IO\OutputWriter.cpp" />
     <ClCompile Include="Products\Product.cpp" />
     <ClCompile Include="Products\ProductCatalog.cpp" />
-    <ClCompile Include="Simulation.cpp" />
-    <ClInclude Include="CartLine.h" />
-    <ClInclude Include="Customers.h" />
+    <ClCompile Include="Products\ProductReport.cpp" />
+    <ClInclude Include="Cartline\CartLine.h" />
+    <ClInclude Include="Counters\Counter.h" />
+    <ClInclude Include="Counters\ExpressCounter.h" />
+    <ClInclude Include="Customers\Customers.h" />
+    <ClInclude Include="DataStructures\LinkedQueue.h" />
+    <ClInclude Include="Counters\StandardCounter.h" />
     <ClInclude Include="DataStructures\LinkedList.h" />
-    <ClInclude Include="Event.h" />
-    <ClInclude Include="FileLoader.h" />
+    <ClInclude Include="Customers\EscalationManager.h" />
+    <ClInclude Include="Events\Event.h" />
+    <ClInclude Include="IO\FileLoader.h" />
+    <ClInclude Include="IO\OutputWriter.h" />
     <ClInclude Include="Products\Product.h" />
     <ClInclude Include="Products\ProductCatalog.h" />
-    <ClInclude Include="queue.h" />
-    <ClInclude Include="Simulation.h" />
+    <ClInclude Include="Products\ProductReport.h" />
+    <ClInclude Include="Products\ProductSorter.h" />
+    <ClCompile Include="Simulation\Simulation.cpp" />
+    <ClCompile Include="Transactions\Transaction.cpp" />
+    <ClInclude Include="Simulation\Simulation.h" />
+    <ClInclude Include="Transactions\Transaction.h" />
+    <ClInclude Include="DataStructures\Stack.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

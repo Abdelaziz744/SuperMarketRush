@@ -21,10 +21,12 @@ void Simulation::setConstants(int pay, int bag, int expressPerItem,
     autoEscalationLimit = autoEscalation;
 }
 
-bool Simulation::addProduct(int id, const std::string& name, const std::string& category,
-    int price, int stock)
+bool Simulation::addProduct(Product* product)
 {
-    return products.addProduct(id, name, category, price, stock);
+    if (product == 0) return false;
+    if (products.addProduct(product)) return true;
+    delete product;
+    return false;
 }
 
 void Simulation::addCounter(CounterType type, int openTime, int breakAfter, int breakDuration)

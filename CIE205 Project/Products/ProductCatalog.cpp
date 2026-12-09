@@ -2,28 +2,26 @@
 
 ProductCatalog::~ProductCatalog()
 {
-    LinkedList<Product*>::Node* current = products.head;
-
-    while (current != nullptr)
-    {
-        delete current->data;  
-        current = current->next;
-    }
-
+    clear();
 }
 
 bool ProductCatalog::addProduct(int id, string name, string category,
     int price, int stock)
 {
-    if (price <= 0 || stock < 0)
+    if (price <= 0 || stock < 0 || findById(id) != nullptr)
         return false;
 
-    if (findById(id) != nullptr)
+    products.addLast(new Product(id, name, category, price, stock));
+    return true;
+}
+
+bool ProductCatalog::addProduct(Product* product)
+{
+    if (product == nullptr || product->getUnitPrice() <= 0 ||
+        product->getStock() < 0 || findById(product->getId()) != nullptr)
         return false;
 
-    Product* newProduct = new Product(id, name, category, price, stock);
-    products.addLast(newProduct);
-
+    products.addLast(product);
     return true;
 }
 
@@ -57,7 +55,34 @@ Product* ProductCatalog::findByName(string name)
     return nullptr;
 }
 
+int ProductCatalog::size() const
+{
+    int count = 0;
+    const LinkedList<Product*>::Node* current = products.head;
+
+    while (current != nullptr)
+    {
+        ++count;
+        current = current->next;
+    }
+
+    return count;
+}
+
+void ProductCatalog::clear()
+{
+    LinkedList<Product*>::Node* current = products.head;
+
+    while (current != nullptr)
+    {
+        delete current->data;
+        current = current->next;
+    }
+
+    products.clear();
+}
+
 const LinkedList<Product*>::Node* ProductCatalog::getHead() const
 {
     return products.head;
-}   
+}

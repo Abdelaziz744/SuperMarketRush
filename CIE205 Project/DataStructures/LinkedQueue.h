@@ -1,5 +1,5 @@
 #pragma once
-#include "DataStructures/LinkedList.h"
+#include "LinkedList.h"
 
 template <typename T>
 class Queue {

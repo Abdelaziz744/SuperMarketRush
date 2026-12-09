@@ -1,14 +1,23 @@
 #pragma once
+#ifndef CIE205_EVENT_H
+#define CIE205_EVENT_H
+
 #include <string>
+
 class Customer;
+
 enum class EventType
-{   CheckIn, Leave, Urgent, AddProduct, DeleteProduct, UpdateProduct,
+{
+    CheckIn, Leave, Urgent, AddProduct, DeleteProduct, UpdateProduct,
     RestockProduct, FindById, FindByName, SortReport, Undo
 };
+
 enum class SortKey { Price, Stock };
 enum class SortOrder { Ascending, Descending };
+
 struct Event
-{   EventType type;
+{
+    EventType type;
     int timestamp;
     Customer* customer; 
     int customerId;
@@ -20,5 +29,8 @@ struct Event
     std::string category;
     SortKey sortKey;
     SortOrder sortOrder;
+
     Event(EventType eventType, int eventTimestamp);
 };
+
+#endif

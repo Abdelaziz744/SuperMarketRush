@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Source Files">
@@ -13,17 +13,8 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="Simulation">
-      <UniqueIdentifier>{56b493cb-ce64-48fc-9e85-0db8dea551f0}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Customers">
-      <UniqueIdentifier>{30633223-888c-49d3-9cd0-598cc65e804e}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Events">
-      <UniqueIdentifier>{cacd8d97-d91b-41ea-80b2-73357b1970c3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="FileLoader">
-      <UniqueIdentifier>{d2d513cb-8a51-43d6-ace7-dae8360c30a9}</UniqueIdentifier>
+    <Filter Include="Counters">
+      <UniqueIdentifier>{baa2808d-424e-4d1e-91a7-33419ff65582}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -35,58 +26,128 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <Filter Include="Customers">
+      <UniqueIdentifier>{616cfeb0-4c22-451e-b730-d6bad869940a}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="DataStructures">
+      <UniqueIdentifier>{91325f1a-804c-4412-a72d-31ceedfa906f}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="IO">
+      <UniqueIdentifier>{1b615fef-9067-4665-a4ec-097b926e6abd}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Products">
+      <UniqueIdentifier>{5a800add-74e4-4401-a269-d1b747762d18}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Customers\EscalationManager.h">
+      <Filter>Customers</Filter>
+    </ClInclude>
+    <ClCompile Include="Counters\StandardCounter.cpp">
+      <Filter>Counters</Filter>
+    </ClCompile>
+    <ClInclude Include="Products\ProductSorter.h">
+      <Filter>Products</Filter>
+    </ClInclude>
     <ClCompile Include="CIE205 Project.cpp">
       <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Products\Product.cpp">
-      <Filter>Products</Filter>
     </ClCompile>
     <ClCompile Include="Products\ProductCatalog.cpp">
       <Filter>Products</Filter>
     </ClCompile>
-    <ClInclude Include="Products\Product.h">
+    <ClCompile Include="Counters\ExpressCounter.cpp">
+      <Filter>Counters</Filter>
+    </ClCompile>
+    <ClInclude Include="DataStructures\LinkedList.h">
+      <Filter>DataStructures</Filter>
+    </ClInclude>
+    <ClCompile Include="Products\ProductReport.cpp">
       <Filter>Products</Filter>
+    </ClCompile>
+    <ClInclude Include="IO\OutputWriter.h">
+      <Filter>IO</Filter>
     </ClInclude>
     <ClInclude Include="Products\ProductCatalog.h">
       <Filter>Products</Filter>
     </ClInclude>
-    <ClInclude Include="DataStructures\LinkedList.h">
+    <ClInclude Include="Counters\StandardCounter.h">
+      <Filter>Counters</Filter>
+    </ClInclude>
+    <ClInclude Include="DataStructures\LinkedQueue.h">
       <Filter>DataStructures</Filter>
     </ClInclude>
-    <ClCompile Include="Simulation.cpp">
-      <Filter>Simulation</Filter>
+    <ClCompile Include="IO\OutputWriter.cpp">
+      <Filter>IO</Filter>
     </ClCompile>
-    <ClCompile Include="Customers.cpp">
-      <Filter>Customers</Filter>
+    <ClInclude Include="Counters\Counter.h">
+      <Filter>Counters</Filter>
+    </ClInclude>
+    <ClCompile Include="Counters\Counter.cpp">
+      <Filter>Counters</Filter>
     </ClCompile>
-    <ClCompile Include="CartLine.cpp">
-      <Filter>Customers</Filter>
+    <ClInclude Include="Products\ProductReport.h">
+      <Filter>Products</Filter>
+    </ClInclude>
+    <ClCompile Include="Products\Product.cpp">
+      <Filter>Products</Filter>
     </ClCompile>
-    <ClCompile Include="Event.cpp">
-      <Filter>Events</Filter>
+    <ClInclude Include="Counters\ExpressCounter.h">
+      <Filter>Counters</Filter>
+    </ClInclude>
+    <ClInclude Include="Products\Product.h">
+      <Filter>Products</Filter>
+    </ClInclude>
+    <ClCompile Include="Transactions\Transaction.cpp">
+      <Filter>Transactions</Filter>
     </ClCompile>
-    <ClCompile Include="FileLoader.cpp">
-      <Filter>FileLoader</Filter>
-    </ClCompile>
+    <ClInclude Include="Transactions\Transaction.h">
+      <Filter>Transactions</Filter>
+    </ClInclude>
+    <ClInclude Include="DataStructures\Stack.h">
+      <Filter>DataStructures</Filter>
+    </ClInclude>
+    <ClInclude Include="Cartline\CartLine.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Customers\Customers.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Events\Event.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="IO\FileLoader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Simulation\Simulation.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Simulation.h">
-      <Filter>Simulation</Filter>
-    </ClInclude>
-    <ClInclude Include="Customers.h">
-      <Filter>Customers</Filter>
-    </ClInclude>
-    <ClInclude Include="CartLine.h">
-      <Filter>Customers</Filter>
-    </ClInclude>
-    <ClInclude Include="Event.h">
-      <Filter>Events</Filter>
-    </ClInclude>
-    <ClInclude Include="FileLoader.h">
-      <Filter>FileLoader</Filter>
-    </ClInclude>
-    <ClInclude Include="queue.h">
-      <Filter>DataStructures</Filter>
-    </ClInclude>
+    <Filter Include="Transactions">
+      <UniqueIdentifier>{a0d9b737-7ae8-45cf-a8dc-8860d681cc92}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Cartline\CartLine.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Customers\Customers.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Events\Event.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="IO\FileLoader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Simulation\Simulation.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>
