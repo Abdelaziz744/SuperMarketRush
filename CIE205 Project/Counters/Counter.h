@@ -1,8 +1,7 @@
 #pragma once
 #include "../DataStructures/LinkedQueue.h"
-// include file that include customer class
+#include "../Customers/Customers.h"
 
-class Customer; // temporary till actual customer class is implemented
 enum CounterStatus {
 	NOT_OPEN,
 	FREE,
