@@ -161,6 +161,7 @@
     <ClInclude Include="Customers\EscalationManager.h" />
     <ClInclude Include="DataStructures\PriorityQueue.h" />
     <ClInclude Include="Events\Event.h" />
+    <ClInclude Include="IO\ConsoleView.h" />
     <ClInclude Include="IO\FileLoader.h" />
     <ClInclude Include="IO\OutputWriter.h" />
     <ClInclude Include="Products\Product.h" />

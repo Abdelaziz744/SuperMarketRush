@@ -130,6 +130,9 @@
     <ClInclude Include="DataStructures\PriorityQueue.h">
       <Filter>DataStructures</Filter>
     </ClInclude>
+    <ClInclude Include="IO\ConsoleView.h">
+      <Filter>IO</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Transactions">
