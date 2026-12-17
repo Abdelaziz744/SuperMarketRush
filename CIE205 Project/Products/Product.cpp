@@ -34,3 +34,47 @@ int Product::getStock() const
 {
     return stock;
 }
+
+bool Product::updatePriceAndStock(int newPrice, int newStock)
+{
+    if (newPrice <= 0 || newStock < 0)
+    {
+        return false;
+    }
+
+    unitPrice = newPrice;
+    stock = newStock;
+    return true;
+}
+bool Product::restock(int quantity)
+{
+    if (quantity <= 0)
+    {
+        return false;
+    }
+
+    stock += quantity;
+    return true;
+}
+
+bool Product::deductStock(int quantity)
+{
+    if (quantity <= 0 || quantity > stock)
+    {
+        return false;
+    }
+
+    stock -= quantity;
+    return true;
+}
+
+bool Product::restoreStock(int quantity)
+{
+    if (quantity <= 0)
+    {
+        return false;
+    }
+
+    stock += quantity;
+    return true;
+}

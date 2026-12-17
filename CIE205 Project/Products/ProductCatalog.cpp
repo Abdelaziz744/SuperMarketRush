@@ -55,6 +55,25 @@ Product* ProductCatalog::findByName(string name)
     return nullptr;
 }
 
+bool ProductCatalog::removeById(int id)
+{
+    LinkedList<Product*>::Node* current = products.head;
+    int index = 0;
+
+    while (current != nullptr)
+    {
+        if (current->data->getId() == id)
+        {
+            delete current->data;
+            return products.removeAt(index);
+        }
+
+        current = current->next;
+        ++index;
+    }
+
+    return false;
+}
 int ProductCatalog::size() const
 {
     int count = 0;
