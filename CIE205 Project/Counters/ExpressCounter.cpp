@@ -11,3 +11,9 @@ int ExpressCounter::calculateServiceTime(int items, int PAY, int BAG, int PE) co
 {
 	return PAY + BAG + (items * PE);
 }
+
+int ExpressCounter::calculateExpressPriority(const Customer* c, int currentTime)
+{
+	int waitingTime = currentTime - c->checkInTime;
+	return (waitingTime * 2) - c->numberOfItems;
+}
