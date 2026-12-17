@@ -40,4 +40,9 @@ public:
 	void enqueueCustomer(Customer* customer);
 	Customer* dequeueCustomer();
 	bool removeCustomer(Customer* customer);
+	template <typename Func>
+	void forEachQueuedCustomer(Func fn) const
+	{
+		queue.forEach(fn);
+	}
 };
