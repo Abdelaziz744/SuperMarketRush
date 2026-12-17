@@ -29,6 +29,7 @@ struct Event
     std::string category;
     SortKey sortKey;
     SortOrder sortOrder;
+    bool processed;
 
     Event(EventType eventType, int eventTimestamp);
 };

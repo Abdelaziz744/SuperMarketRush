@@ -44,6 +44,10 @@ public:
 	void startService(Customer* c, int finishTime);
 	Customer* finishService(int currentTime);
 	void endBreak();
+	void openAt(int time);
+	void endBreakAt(int time);
+	bool isAvailable() const;
+	int getQueueSize() const;
 	template <typename Func>
 	void forEachQueuedCustomer(Func fn) const
 	{

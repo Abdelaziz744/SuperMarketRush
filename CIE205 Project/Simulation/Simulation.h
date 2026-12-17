@@ -2,32 +2,46 @@
 #ifndef CIE205_SIMULATION_H
 #define CIE205_SIMULATION_H
 
-#include "../DataStructures/LinkedList.h"
+#include <string>
+#include "../Counters/Counter.h"
 #include "../Customers/Customers.h"
 #include "../Events/Event.h"
 #include "../Products/ProductCatalog.h"
+#include "../DataStructures/PriorityQueue.h"
+#include "../DataStructures/Stack.h"
+#include "../Transactions/Transaction.h"
+#include "../IO/OutputWriter.h"
 
 enum class CounterType { Express, Standard };
 
-
-struct CounterData
-{
-    int number;
-    CounterType type;
-    int openTime;
-    int breakAfter;
-    int breakDuration;
-
-    CounterData(int counterNumber, CounterType counterType, int openingTime,
-        int customersPerBreak, int breakLength)
-        : number(counterNumber), type(counterType), openTime(openingTime),
-        breakAfter(customersPerBreak), breakDuration(breakLength) {
-    }
-};
-
-
 class Simulation
 {
+private:
+    LinkedList<Customer*> waitingRegular;
+    PriorityQueue<Customer*> expressQueue;
+    Stack<Transaction*> history;
+    OutputWriter* output;
+    int now;
+    int nextTransactionNumber;
+    int rejectedUnits;
+
+    Customer* findCustomer(int id) const;
+    Counter* chooseCounterForRegular() const;
+    void processTimeStep();
+    void finishCustomers();
+    void openCounters();
+    void executeEvents();
+    void assignWaitingRegular();
+    void autoEscalate();
+    void assignCustomers();
+    void handleEvent(Event* event);
+    void startCustomer(Counter* counter, Customer* customer);
+    void createTransaction(Customer* customer);
+    void undoLastTransaction();
+    bool removeWaitingCustomer(Customer* customer);
+    bool hasWork() const;
+    void printSnapshot() const;
+
 public:
     int paymentDuration;
     int baggingDuration;
@@ -36,13 +50,12 @@ public:
     int autoEscalationLimit;
 
     ProductCatalog products;
-    LinkedList<CounterData*> counters;
+    LinkedList<Counter*> counters;
     LinkedList<Customer*> customers;
     LinkedList<Event*> events;
 
     Simulation();
     ~Simulation();
-
     Simulation(const Simulation&) = delete;
     Simulation& operator=(const Simulation&) = delete;
 
@@ -52,6 +65,7 @@ public:
     void addCounter(CounterType type, int openTime, int breakAfter, int breakDuration);
     void addCustomer(Customer* customer);
     void addEvent(Event* event);
+    bool run(const std::string& outputFile, bool interactive, std::string& error);
     void clear();
 
     int productCount() const { return products.size(); }

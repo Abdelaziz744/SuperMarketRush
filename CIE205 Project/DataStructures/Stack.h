@@ -68,12 +68,12 @@ public:
         return true;
     }
 
-    bool isEmpty()
+    bool isEmpty() const
     {
         return topNode == nullptr;
     }
 
-    int size()
+    int size() const
     {
         return count;
     }
