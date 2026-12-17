@@ -22,6 +22,8 @@ public:
     Product* findById(int id);
     Product* findByName(string name);
     bool removeById(int id);
+    bool updateProduct(int id, int newPrice, int newStock);
+    bool restockProduct(int id, int quantity);
 
     int size() const;
     void clear();

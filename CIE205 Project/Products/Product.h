@@ -24,6 +24,4 @@ public:
     bool restock(int quantity);
     bool deductStock(int quantity);
     bool restoreStock(int quantity);
-    bool deductStock(int quantity);
-    bool restoreStock(int quantity);
 };

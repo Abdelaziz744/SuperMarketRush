@@ -74,6 +74,31 @@ bool ProductCatalog::removeById(int id)
 
     return false;
 }
+
+bool ProductCatalog::updateProduct(int id, int newPrice, int newStock)
+{
+    Product* product = findById(id);
+
+    if (product == nullptr)
+    {
+        return false;
+    }
+
+    return product->updatePriceAndStock(newPrice, newStock);
+}
+
+bool ProductCatalog::restockProduct(int id, int quantity)
+{
+    Product* product = findById(id);
+
+    if (product == nullptr)
+    {
+        return false;
+    }
+
+    return product->restock(quantity);
+}
+
 int ProductCatalog::size() const
 {
     int count = 0;
