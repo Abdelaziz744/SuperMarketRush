@@ -1,4 +1,6 @@
+#pragma once
 #include "../DataStructures/LinkedList.h"
+#include "../Cartline/CartLine.h"
 
 struct AcceptedLine
 {int productId;
@@ -24,6 +26,7 @@ public:
     int getCounterId();
     int getFinishTime();
     int getBillTotal();
+    void addAcceptedLine(const FulfilledLine& line);
     void addAcceptedLine(
         int productId,
         int quantity,

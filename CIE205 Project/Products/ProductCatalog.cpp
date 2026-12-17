@@ -111,6 +111,57 @@ bool ProductCatalog::restoreStockForUndo(int id, int quantity)
     return product->restoreStock(quantity);
 }
 
+void ProductCatalog::fulfillCart(const LinkedList<CartLine>& cart,
+    LinkedList<FulfilledLine>& acceptedLines,
+    int& acceptedItemCount, int& rejectedUnits, int& billTotal)
+{
+    acceptedLines.clear();
+    acceptedItemCount = 0;
+    rejectedUnits = 0;
+    billTotal = 0;
+
+    LinkedList<CartLine>::Node* current = cart.head;
+
+    while (current != nullptr)
+    {
+        const int requested = current->data.quantity;
+        Product* product = findById(current->data.productId);
+
+        if (product == nullptr)
+        {
+            rejectedUnits += requested;
+        }
+        else
+        {
+            const int available = product->getStock();
+            int accepted = (requested < available) ? requested : available;
+            int rejected = requested - accepted;
+
+            if (accepted > 0)
+            {
+                const int priceAtServiceStart = product->getUnitPrice();
+
+                if (product->deductStock(accepted))
+                {
+                    acceptedLines.addLast(FulfilledLine(
+                        product->getId(), accepted, priceAtServiceStart));
+
+                    acceptedItemCount += accepted;
+                    billTotal += accepted * priceAtServiceStart;
+                }
+                else
+                {
+                    rejected = requested;
+                }
+            }
+
+            rejectedUnits += rejected;
+        }
+
+        current = current->next;
+    }
+}
+
 int ProductCatalog::size() const
 {
     int count = 0;
