@@ -159,6 +159,7 @@
     <ClInclude Include="Counters\StandardCounter.h" />
     <ClInclude Include="DataStructures\LinkedList.h" />
     <ClInclude Include="Customers\EscalationManager.h" />
+    <ClInclude Include="DataStructures\PriorityQueue.h" />
     <ClInclude Include="Events\Event.h" />
     <ClInclude Include="IO\FileLoader.h" />
     <ClInclude Include="IO\OutputWriter.h" />
