@@ -5,7 +5,7 @@
 #include "../IO/ConsoleView.h"
 #include "../Products/ProductReport.h"
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 Simulation::Simulation()
     : output(nullptr), now(0), nextTransactionNumber(1), rejectedUnits(0),
     paymentDuration(0), baggingDuration(0), expressPerItemDuration(0),
@@ -13,13 +13,13 @@ Simulation::Simulation()
 {
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 Simulation::~Simulation()
 {
     clear();
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 void Simulation::setConstants(int pay, int bag, int expressPerItem,
     int standardPerItem, int autoEscalation)
 {
@@ -39,7 +39,7 @@ bool Simulation::addProduct(Product* product)
     return false;
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 void Simulation::addCounter(CounterType type, int openTime, int breakAfter, int breakDuration)
 {
     Counter* counter = type == CounterType::Express
@@ -50,19 +50,19 @@ void Simulation::addCounter(CounterType type, int openTime, int breakAfter, int 
     counters.addLast(counter);
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 void Simulation::addCustomer(Customer* customer)
 {
     if (customer != nullptr) customers.addLast(customer);
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 void Simulation::addEvent(Event* event)
 {
     if (event != nullptr) events.addLast(event);
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 Customer* Simulation::findCustomer(int id) const
 {
     for (LinkedList<Customer*>::Node* node = customers.head; node != nullptr; node = node->next)
@@ -88,7 +88,7 @@ Counter* Simulation::chooseCounterForRegular() const
     return best;
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 void Simulation::finishCustomers()
 {
     for (LinkedList<Counter*>::Node* node = counters.head; node != nullptr; node = node->next)
@@ -104,7 +104,7 @@ void Simulation::finishCustomers()
     }
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 void Simulation::openCounters()
 {
     for (LinkedList<Counter*>::Node* node = counters.head; node != nullptr; node = node->next)
@@ -114,7 +114,7 @@ void Simulation::openCounters()
     }
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 void Simulation::assignWaitingRegular()
 {
     while (waitingRegular.head != nullptr)
@@ -264,7 +264,7 @@ void Simulation::undoLastTransaction()
     delete transaction;
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 void Simulation::handleEvent(Event* event)
 {
     if (event->type == EventType::CheckIn)
@@ -327,7 +327,7 @@ void Simulation::handleEvent(Event* event)
     output->addLog(now, ok ? "product operation -> OK" : "product operation -> rejected");
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 void Simulation::executeEvents()
 {
     for (LinkedList<Event*>::Node* node = events.head; node != nullptr; node = node->next)
@@ -338,18 +338,20 @@ void Simulation::executeEvents()
         }
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 void Simulation::processTimeStep()
 {
     finishCustomers();
     openCounters();
     executeEvents();
-    assignWaitingRegular();
     autoEscalate();
+    // Customers held here because every counter was still closed must first
+    // have a chance to auto-escalate, then join a counter queue.
+    assignWaitingRegular();
     assignCustomers();
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 bool Simulation::hasWork() const
 {
     for (LinkedList<Event*>::Node* node = events.head; node != nullptr; node = node->next)
@@ -369,7 +371,7 @@ void Simulation::printSnapshot() const
     ConsoleView::printSnapshot(now, counters, expressQueue, done, history.size(), products, 5);
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 bool Simulation::run(const std::string& outputFile, bool interactive, std::string& error)
 {
     error.clear();
@@ -411,7 +413,7 @@ bool Simulation::run(const std::string& outputFile, bool interactive, std::strin
     return ok;
 }
 
-// #Ahmed Ismail
+// #Mohamed Magdy Abuelsoud
 void Simulation::clear()
 {
     Transaction* transaction = nullptr;
