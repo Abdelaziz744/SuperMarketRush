@@ -88,6 +88,76 @@ void Counter::endBreak()
 	}
 }
 
+Counter* Counter::selectBestRegularCounter(const LinkedList<Counter*>& counters)
+{
+	Counter* best = nullptr;
+	const LinkedList<Counter*>::Node* current = counters.head;
+
+	while (current != nullptr)
+	{
+		Counter* c = current->data;
+		if (c != nullptr && c->getStatus() != CounterStatus::NOT_OPEN)
+		{
+			if (best == nullptr)
+			{
+				best = c;
+			}
+			else
+			{
+				int cLoad = c->getLoad();
+				int bestLoad = best->getLoad();
+
+				if (cLoad < bestLoad)
+				{
+					best = c;
+				}
+				else if (cLoad == bestLoad)
+				{
+					if (c->getType() == 'S' && best->getType() == 'E')
+					{
+						best = c;
+					}
+					else if (c->getType() == best->getType() && c->getID() < best->getID())
+					{
+						best = c;
+					}
+				}
+			}	
+		}
+		current = current->next;
+	}
+	return best;
+}
+
+Counter* Counter::findAvailableCounterForExpress(const LinkedList<Counter*>& counters)
+{
+	Counter* best = nullptr;
+	const LinkedList<Counter*>::Node* current = counters.head;
+
+	while (current != nullptr)
+	{
+		Counter* c = current->data;
+		if (c != nullptr && c->isAvailable())
+		{
+			if (best == nullptr)
+			{
+				best = c;
+			}
+			else if (c->getType() == 'E' && best->getType() == 'S')
+			{
+				best = c;
+			}
+			else if (c->getType() == best->getType() && c->getID() < best->getID())
+			{
+				best = c;
+			}
+		}
+		current = current->next;
+	}
+
+	return best;
+}
+
 // #Ahmed Ismail
 void Counter::openAt(int time)
 {

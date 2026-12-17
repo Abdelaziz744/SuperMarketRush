@@ -46,6 +46,8 @@ public:
 	void endBreak();
 	void openAt(int time);
 	void endBreakAt(int time);
+	static Counter* selectBestRegularCounter(const LinkedList<Counter*>& counters);
+	static Counter* findAvailableCounterForExpress(const LinkedList<Counter*>& counters);
 	bool isAvailable() const;
 	int getQueueSize() const;
 	template <typename Func>
