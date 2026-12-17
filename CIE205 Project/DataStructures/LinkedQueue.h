@@ -65,7 +65,8 @@ public:
 	}
 	int Size() const { return size; }
 
-	bool removeTarget(T target) {
+	bool removeTarget(T target)
+	{
 		if (isEmpty()) {
 			return false;
 		}
@@ -90,6 +91,17 @@ public:
 			prev = current;
 			current = current->next;
 		}
+	
 		return false;
+	}
+	template <typename Func>
+	void forEach(Func fn) const
+	{
+		const Node* current = front;
+		while (current != nullptr)
+		{
+			fn(current->data);
+			current = current->next;
+		}
 	}
 };
