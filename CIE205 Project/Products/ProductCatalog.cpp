@@ -99,6 +99,18 @@ bool ProductCatalog::restockProduct(int id, int quantity)
     return product->restock(quantity);
 }
 
+bool ProductCatalog::restoreStockForUndo(int id, int quantity)
+{
+    Product* product = findById(id);
+
+    if (product == nullptr)
+    {
+        return false;
+    }
+
+    return product->restoreStock(quantity);
+}
+
 int ProductCatalog::size() const
 {
     int count = 0;
