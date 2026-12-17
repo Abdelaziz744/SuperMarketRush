@@ -87,3 +87,27 @@ void Counter::endBreak()
 		status = CounterStatus::FREE;
 	}
 }
+
+// #Ahmed Ismail
+void Counter::openAt(int time)
+{
+	if (status == NOT_OPEN && OpenTime <= time) status = FREE;
+}
+
+// #Ahmed Ismail
+void Counter::endBreakAt(int time)
+{
+	if (status == ON_BREAK && freeAtTime <= time) status = FREE;
+}
+
+// #Ahmed Ismail
+bool Counter::isAvailable() const
+{
+	return status == FREE;
+}
+
+// #Ahmed Ismail
+int Counter::getQueueSize() const
+{
+	return queue.Size();
+}

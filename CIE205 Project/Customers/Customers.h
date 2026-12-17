@@ -20,7 +20,16 @@ public:
     bool wasAutomaticallyEscalated;
     bool wasManuallyEscalated;
     int escalationTime;
+    int counterId;
+    int serviceStartTime;
+    int finishTime;
+    int waitingTime;
+    int serviceTime;
+    int acceptedItemCount;
+    int rejectedUnits;
+    int billTotal;
     LinkedList<CartLine> cart;
+    LinkedList<FulfilledLine> acceptedLines;
 
     Customer(int customerId, CustomerType customerType, int checkInTimestamp);
     bool addCartLine(int productId, int quantity);

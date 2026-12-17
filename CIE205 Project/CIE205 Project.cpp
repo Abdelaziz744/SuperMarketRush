@@ -59,5 +59,11 @@ int main()
         << simulation.customerCount() << " customers, "
         << simulation.eventCount() << " events.\n";
     std::cout << "Mode: " << (interactiveMode ? "Interactive" : "Silent") << '\n';
+    if (!simulation.run(outputFilePath, interactiveMode, error))
+    {
+        std::cerr << "Error running simulation: " << error << '\n';
+        return 1;
+    }
+    std::cout << "Output written to " << outputFilePath << '\n';
     return 0;
 }
