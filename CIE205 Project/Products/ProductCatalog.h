@@ -3,6 +3,7 @@
 #include <string>
 #include "../DataStructures/LinkedList.h"
 #include "Product.h"
+#include "../Cartline/CartLine.h"
 
 using namespace std;
 
@@ -25,6 +26,9 @@ public:
     bool updateProduct(int id, int newPrice, int newStock);
     bool restockProduct(int id, int quantity);
     bool restoreStockForUndo(int id, int quantity);
+    void fulfillCart(const LinkedList<CartLine>& cart,
+        LinkedList<FulfilledLine>& acceptedLines,
+        int& acceptedItemCount, int& rejectedUnits, int& billTotal);
 
     int size() const;
     void clear();

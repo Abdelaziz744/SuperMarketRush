@@ -45,6 +45,10 @@ void Transaction::addAcceptedLine(
     acceptedLines.addLast(line);
     billTotal = billTotal + (quantity * unitPrice);}
 
+void Transaction::addAcceptedLine(const FulfilledLine& line)
+{
+    addAcceptedLine(line.productId, line.quantity, line.unitPrice);
+}
 void Transaction::markAsUndone()
 {
     undone = true;}
