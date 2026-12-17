@@ -47,3 +47,43 @@ bool Counter::removeCustomer(Customer* customer)
 	return queue.removeTarget(customer);
 }
 
+void Counter::open() 
+{
+	if (status == CounterStatus::NOT_OPEN)
+	{
+		status = CounterStatus::FREE;
+	}
+}
+
+void Counter::startService(Customer* c, int finishTime)
+{
+	status = CounterStatus::BUSY;
+	currentCustomer = c;
+	freeAtTime = finishTime;
+}
+Customer* Counter::finishService(int currentTime)
+{
+	Customer* finished = currentCustomer;
+	currentCustomer = nullptr;
+	customersServedSinceBreak++;
+
+	if (BreakAfter > 0 && customersServedSinceBreak >= BreakAfter)
+	{
+		status = CounterStatus::ON_BREAK;
+		freeAtTime = currentTime + BreakDuration;
+		customersServedSinceBreak = 0;
+	}
+	else
+	{
+		status = CounterStatus::FREE;
+		freeAtTime = currentTime;
+	}
+	return finished;
+}
+void Counter::endBreak() 
+{ 
+	if (status == CounterStatus::ON_BREAK)
+	{
+		status = CounterStatus::FREE;
+	}
+}

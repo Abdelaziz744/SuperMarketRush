@@ -40,6 +40,10 @@ public:
 	void enqueueCustomer(Customer* customer);
 	Customer* dequeueCustomer();
 	bool removeCustomer(Customer* customer);
+	void open();
+	void startService(Customer* c, int finishTime);
+	Customer* finishService(int currentTime);
+	void endBreak();
 	template <typename Func>
 	void forEachQueuedCustomer(Func fn) const
 	{
