@@ -1,8 +1,7 @@
 #pragma once
-#include "LinkedQueue.h"
-// include file that include customer class
+#include "../DataStructures/LinkedQueue.h"
+#include "../Customers/Customers.h"
 
-class Customer; // temporary till actual customer class is implemented
 enum CounterStatus {
 	NOT_OPEN,
 	FREE,
@@ -41,4 +40,9 @@ public:
 	void enqueueCustomer(Customer* customer);
 	Customer* dequeueCustomer();
 	bool removeCustomer(Customer* customer);
+	template <typename Func>
+	void forEachQueuedCustomer(Func fn) const
+	{
+		queue.forEach(fn);
+	}
 };

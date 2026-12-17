@@ -1,3 +1,4 @@
+#pragma once
 #ifndef CIE205_EVENT_H
 #define CIE205_EVENT_H
 
@@ -14,12 +15,11 @@ enum class EventType
 enum class SortKey { Price, Stock };
 enum class SortOrder { Ascending, Descending };
 
-// One input event. Only fields relevant to its type are populated.
 struct Event
 {
     EventType type;
     int timestamp;
-    Customer* customer; // Non-null only for CheckIn; owned by Simulation.
+    Customer* customer; 
     int customerId;
     int productId;
     int price;

@@ -1,10 +1,15 @@
+#pragma once
+#ifndef CIE205_SIMULATION_H
+#define CIE205_SIMULATION_H
 
-#include <string>
-#include "DataStructures/LinkedList.h"
-#include "Customers.h"
-#include "Event.h"
-#include "Products/ProductCatalog.h"
+#include "../DataStructures/LinkedList.h"
+#include "../Customers/Customers.h"
+#include "../Events/Event.h"
+#include "../Products/ProductCatalog.h"
+
 enum class CounterType { Express, Standard };
+
+
 struct CounterData
 {
     int number;
@@ -19,6 +24,8 @@ struct CounterData
         breakAfter(customersPerBreak), breakDuration(breakLength) {
     }
 };
+
+
 class Simulation
 {
 public:
@@ -41,8 +48,7 @@ public:
 
     void setConstants(int pay, int bag, int expressPerItem,
         int standardPerItem, int autoEscalation);
-    bool addProduct(int id, const std::string& name, const std::string& category,
-        int price, int stock);
+    bool addProduct(Product* product);
     void addCounter(CounterType type, int openTime, int breakAfter, int breakDuration);
     void addCustomer(Customer* customer);
     void addEvent(Event* event);
@@ -53,3 +59,5 @@ public:
     int customerCount() const { return customers.size(); }
     int eventCount() const { return events.size(); }
 };
+
+#endif

@@ -1,20 +1,63 @@
-// CIE205 Project.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
 #include <iostream>
+#include <string>
+
+#include "IO/FileLoader.h"
+#include "Simulation/Simulation.h"
+#include "IO/ConsoleView.h"
+#include "Customers/EscalationManager.h"
+
+static bool askInteractiveMode()
+{
+    std::string choice;
+
+    while (true)
+    {
+        std::cout << "Select run mode:\n";
+        std::cout << "  1. Silent mode (write output file only)\n";
+        std::cout << "  2. Interactive mode (step-by-step snapshot)\n";
+        std::cout << "Enter choice (1 or 2): ";
+
+        if (!std::getline(std::cin, choice))
+        {
+            return false;
+        }
+
+        if (choice == "1" || choice == "s" || choice == "S")
+        {
+            return false;
+        }
+
+        if (choice == "2" || choice == "i" || choice == "I")
+        {
+            return true;
+        }
+
+        std::cout << "Invalid choice. Please enter 1 or 2.\n\n";
+    }
+}
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    const char* inputFilePath = "input.txt";
+    const std::string outputFilePath = "output.txt";
+
+    Simulation simulation;
+    FileLoader loader;
+    std::string error;
+
+    if (!loader.load(inputFilePath, simulation, error))
+    {
+        std::cerr << "Error loading file: " << error << '\n';
+        return 1;
+    }
+
+    bool interactiveMode = askInteractiveMode();
+
+    std::cout << "Loaded: "
+        << simulation.productCount() << " products, "
+        << simulation.counterCount() << " counters, "
+        << simulation.customerCount() << " customers, "
+        << simulation.eventCount() << " events.\n";
+    std::cout << "Mode: " << (interactiveMode ? "Interactive" : "Silent") << '\n';
+    return 0;
 }
-
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
-
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file

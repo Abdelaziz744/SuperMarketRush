@@ -1,64 +1,118 @@
 #pragma once
+#include <string>
+#include "../Customers/Customers.h"
+#include "../Counters/Counter.h"
 #include "../DataStructures/LinkedList.h"
+#include "../DataStructures/PriorityQueue.h"
+
 class EscalationManager
 {
 public:
-    template <typename Customer, typename ExpressQueue>
-    static int autoEscalate(LinkedList<Customer*>& queue, int now, int autoE,
-        ExpressQueue& expressQueue)
+    
+    static int computeExpressPriority(const Customer* customer)
+    {
+        if (customer == nullptr)
+        {
+            return 0;
+        }
+        return -(3 * customer->checkInTime + customer->numberOfItems);
+    }
+    static int autoEscalate(LinkedList<Counter*>& counters,
+        PriorityQueue<Customer*>& expressQueue, int now, int autoE)
     {
         int moved = 0;
 
-        while (queue.head != nullptr)
+        for (LinkedList<Counter*>::Node* node = counters.head; node != nullptr; node = node->next)
         {
-            Customer* customer = queue.head->data;
-            if (now - customer->getCheckInTime() <= autoE)
+            Counter* counter = node->data;
+            if (counter == nullptr)
             {
-                break;
+                continue;
             }
 
-            queue.removeAt(0);
-            customer->markEscalated(true);
-            expressQueue.enqueue(customer);
-            moved++;
+            LinkedList<Customer*> toEscalate;
+            counter->forEachQueuedCustomer([&](Customer* c)
+                {
+                    if (c != nullptr &&
+                        c->state == CustomerState::Waiting &&
+                        c->type == CustomerType::Regular &&
+                        (now - c->checkInTime) > autoE)
+                    {
+                        toEscalate.addLast(c);
+                    }
+                });
+
+            for (LinkedList<Customer*>::Node* eNode = toEscalate.head;
+                eNode != nullptr; eNode = eNode->next)
+            {
+                Customer* customer = eNode->data;
+                if (counter->removeCustomer(customer))
+                {
+                    customer->type = CustomerType::Express;
+                    customer->wasAutomaticallyEscalated = true;
+                    customer->escalationTime = now;
+
+                    expressQueue.enqueue(customer, computeExpressPriority(customer));
+                    moved++;
+                }
+            }
         }
 
         return moved;
     }
-    template <typename Customer>
-    static Customer* removeCustomer(LinkedList<Customer*>& queue, int customerId)
+    static bool manualEscalate(Customer* customer,
+        LinkedList<Counter*>& counters,
+        PriorityQueue<Customer*>& expressQueue,
+        int now,
+        std::string& reason)
     {
-        int index = 0;
-        typename LinkedList<Customer*>::Node* current = queue.head;
-
-        while (current != nullptr)
-        {
-            if (current->data->getId() == customerId)
-            {
-                Customer* customer = current->data;
-                queue.removeAt(index);
-                return customer;
-            }
-
-            current = current->next;
-            index++;
-        }
-
-        return nullptr;
-    }
-    template <typename Customer, typename ExpressQueue>
-    static bool manualEscalate(LinkedList<Customer*>& queue, int customerId,
-        ExpressQueue& expressQueue)
-    {
-        Customer* customer = removeCustomer(queue, customerId);
-
         if (customer == nullptr)
         {
+            reason = "customer not found";
+            return false;
+        }
+        if (customer->state == CustomerState::InService)
+        {
+            reason = "customer already in service";
+            return false;
+        }
+        if (customer->state == CustomerState::Done || customer->state == CustomerState::Undone)
+        {
+            reason = "customer already served";
+            return false;
+        }
+        if (customer->state == CustomerState::Left)
+        {
+            reason = "customer already left";
+            return false;
+        }
+        if (customer->state == CustomerState::Unserved)
+        {
+            reason = "customer already unserved";
+            return false;
+        }
+        if (customer->type == CustomerType::Express)
+        {
+            reason = "customer is already Express";
             return false;
         }
 
-        customer->markEscalated(false);
-        expressQueue.enqueue(customer);
-        return true;
+        for (LinkedList<Counter*>::Node* node = counters.head; node != nullptr; node = node->next)
+        {
+            Counter* counter = node->data;
+            if (counter != nullptr && counter->removeCustomer(customer))
+            {
+                customer->type = CustomerType::Express;
+                customer->wasManuallyEscalated = true;
+                customer->escalationTime = now;
+
+                expressQueue.enqueue(customer, computeExpressPriority(customer));
+                reason.clear();
+                return true;
+            }
+        }
+
+        reason = "customer not found in any Regular queue";
+        return false;
     }
 };

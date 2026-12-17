@@ -2,10 +2,10 @@
 
 #include <fstream>
 
-#include "Customers.h"
-#include "Event.h"
-#include "Products/Product.h"
-#include "Simulation.h"
+#include "../Customers/Customers.h"
+#include "../Events/Event.h"
+#include "../Products/Product.h"
+#include "../Simulation/Simulation.h"
 
 namespace
 {
@@ -14,17 +14,17 @@ namespace
         return static_cast<bool>(input >> value) && value >= 0;
     }
 
-    bool productIdExists(const Simulation& simulation, int id)
+    bool productIdExists(Simulation& simulation, int id)
     {
         return simulation.products.findById(id) != 0;
     }
 
     bool customerIdExists(const Simulation& simulation, int id)
     {
-        const LinkedList<Customer*>::Node* node = simulation.customers.first();
+        LinkedList<Customer*>::Node* node = simulation.customers.head;
         while (node != 0)
         {
-            if (node->value->id == id) return true;
+            if (node->data->id == id) return true;
             node = node->next;
         }
         return false;
@@ -63,7 +63,7 @@ bool FileLoader::load(const char* fileName, Simulation& simulation, std::string&
             breakAfter <= 0 || breakDuration < 0)
             return fail(simulation, error, "Invalid counter record.");
         simulation.addCounter(typeCode == 'E' ? CounterType::Express : CounterType::Standard,
-                              openTime, breakAfter, breakDuration);
+            openTime, breakAfter, breakDuration);
     }
 
     int autoEscalation, initialProductCount;
