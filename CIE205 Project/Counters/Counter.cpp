@@ -32,6 +32,11 @@ Customer* Counter::getCurrentCustomer() const { return currentCustomer; }
 
 void Counter::enqueueCustomer(Customer* customer) 
 {
+	if (customer != nullptr)
+	{
+		customer->state = CustomerState::Waiting;
+		customer->counterId = ID;
+	}
 	queue.enqueue(customer);
 }
 
@@ -60,12 +65,24 @@ void Counter::startService(Customer* c, int finishTime)
 	status = CounterStatus::BUSY;
 	currentCustomer = c;
 	freeAtTime = finishTime;
+	if (c != nullptr)
+	{
+		c->state = CustomerState::InService;
+		c->counterId = ID;
+		c->finishTime = finishTime;
+	}
 }
 Customer* Counter::finishService(int currentTime)
 {
 	Customer* finished = currentCustomer;
 	currentCustomer = nullptr;
 	customersServedSinceBreak++;
+
+	if (finished != nullptr)
+	{
+		finished->state = CustomerState::Done;
+		finished->finishTime = currentTime;
+	}
 
 	if (BreakAfter > 0 && customersServedSinceBreak >= BreakAfter)
 	{
