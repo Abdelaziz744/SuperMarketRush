@@ -15,6 +15,15 @@ bool ProductCatalog::addProduct(int id, string name, string category,
     return true;
 }
 
+bool ProductCatalog::addProduct(Product* product)
+{
+    if (product == nullptr || product->getUnitPrice() <= 0 ||
+        product->getStock() < 0 || findById(product->getId()) != nullptr)
+        return false;
+
+    products.addLast(product);
+    return true;
+}
 
 Product* ProductCatalog::findById(int id)
 {
@@ -49,18 +58,18 @@ Product* ProductCatalog::findByName(string name)
 bool ProductCatalog::removeById(int id)
 {
     LinkedList<Product*>::Node* current = products.head;
-    int x = 0;
+    int index = 0;
 
     while (current != nullptr)
     {
         if (current->data->getId() == id)
         {
             delete current->data;
-            return products.removeAt(x);
+            return products.removeAt(index);
         }
 
         current = current->next;
-        x++;
+        ++index;
     }
 
     return false;
@@ -90,7 +99,68 @@ bool ProductCatalog::restockProduct(int id, int quantity)
     return product->restock(quantity);
 }
 
+bool ProductCatalog::restoreStockForUndo(int id, int quantity)
+{
+    Product* product = findById(id);
 
+    if (product == nullptr)
+    {
+        return false;
+    }
+
+    return product->restoreStock(quantity);
+}
+
+void ProductCatalog::fulfillCart(const LinkedList<CartLine>& cart,
+    LinkedList<FulfilledLine>& acceptedLines,
+    int& acceptedItemCount, int& rejectedUnits, int& billTotal)
+{
+    acceptedLines.clear();
+    acceptedItemCount = 0;
+    rejectedUnits = 0;
+    billTotal = 0;
+
+    LinkedList<CartLine>::Node* current = cart.head;
+
+    while (current != nullptr)
+    {
+        const int requested = current->data.quantity;
+        Product* product = findById(current->data.productId);
+
+        if (product == nullptr)
+        {
+            rejectedUnits += requested;
+        }
+        else
+        {
+            const int available = product->getStock();
+            int accepted = (requested < available) ? requested : available;
+            int rejected = requested - accepted;
+
+            if (accepted > 0)
+            {
+                const int priceAtServiceStart = product->getUnitPrice();
+
+                if (product->deductStock(accepted))
+                {
+                    acceptedLines.addLast(FulfilledLine(
+                        product->getId(), accepted, priceAtServiceStart));
+
+                    acceptedItemCount += accepted;
+                    billTotal += accepted * priceAtServiceStart;
+                }
+                else
+                {
+                    rejected = requested;
+                }
+            }
+
+            rejectedUnits += rejected;
+        }
+
+        current = current->next;
+    }
+}
 
 int ProductCatalog::size() const
 {
@@ -99,7 +169,7 @@ int ProductCatalog::size() const
 
     while (current != nullptr)
     {
-        count++;
+        ++count;
         current = current->next;
     }
 
@@ -119,4 +189,7 @@ void ProductCatalog::clear()
     products.clear();
 }
 
-
+const LinkedList<Product*>::Node* ProductCatalog::getHead() const
+{
+    return products.head;
+}

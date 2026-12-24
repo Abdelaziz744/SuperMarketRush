@@ -1,0 +1,15 @@
+FT ID CT WT ST ITEMS TOTAL STATUS
+6 1 0 0 6 2 6 OK
+--- Operations Log ---
+[t=3] product operation -> rejected
+[t=4] product operation -> OK
+[t=6] product operation -> rejected
+--- Statistics ---
+Customers: 4 [Express: 1, Regular: 3]
+Served: 1, Unserved: 3, Left: 0
+Counters: 1 [Express: 0, Standard: 1]
+Avg Wait = 0.00, Avg Service = 6.00
+Auto-escalated: 0 (0.0% of Regular)
+Transactions: 1, Undone: 0, Revenue: 6
+Rejected units: 15
+Zero-stock products: 201 Apple, 202 Pear
