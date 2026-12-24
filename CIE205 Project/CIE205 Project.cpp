@@ -38,7 +38,7 @@ static bool askInteractiveMode()
 
 int main()
 {
-    const char* inputFilePath = "input.txt";
+    const char* inputFilePath = "C:\Fall 2026\CIE205\Checkpoint2_Team4_Submission.zip\test_cases\inputs\Text_File_1";
     const std::string outputFilePath = "output.txt";
 
     Simulation simulation;

@@ -25,12 +25,7 @@ public:
     bool removeById(int id);
     bool updateProduct(int id, int newPrice, int newStock);
     bool restockProduct(int id, int quantity);
-    bool restoreStockForUndo(int id, int quantity);
-    void fulfillCart(const LinkedList<CartLine>& cart,
-        LinkedList<FulfilledLine>& acceptedLines,
-        int& acceptedItemCount, int& rejectedUnits, int& billTotal);
 
     int size() const;
     void clear();
-    const LinkedList<Product*>::Node* getHead() const;
 };
